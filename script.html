@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Alarm Clock</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 50px;
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px;
+    }
+    #time {
+      font-size: 40px;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>⏰ Alarm Clock</h1>
+  <div id="time">--:--:--</div>
+
+  <label for="alarmTime">Set Alarm Time (HH:MM:SS):</label><br>
+  <input type="time" id="alarmTime" step="1">
+  <br>
+  <button onclick="setAlarm()">Set Alarm</button>
+  <p id="status"></p>
+            
+  <audio id="alarmSound" src="alarm.mp3" preload="auto"></audio>
+
+  <script>
+    const timeDisplay = document.getElementById("time");
+    const alarmInput = document.getElementById("alarmTime");
+    const status = document.getElementById("status");
+    const alarmSound = document.getElementById("alarmSound");
+
+    let alarmTime = null;
+
+    // Update current time every second
+    setInterval(() => {
+      const now = new Date();
+      const currentTime = now.toLocaleTimeString('en-GB');
+      timeDisplay.textContent = currentTime;
+
+      // Check if it's time to ring the alarm
+      if (currentTime === alarmTime) {
+        alarmSound.play();
+        status.textContent = "⏰ Alarm ringing!";
+        alarmTime = null; // Reset
+      }
+    }, 1000);
+
+    function setAlarm() {
+      const input = alarmInput.value;
+      if (!input) {
+        status.textContent = "⚠️ Please select a valid time.";
+        return;
+      }
+
+      // Convert input to HH:MM:SS
+      const [hour, min, sec] = input.split(":");
+      alarmTime = `${hour}:${min}:${sec}`;
+      status.textContent = `✅ Alarm set for ${alarmTime}`;
+    }
+  </script>
+
+</body>
+</html>
